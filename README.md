@@ -2,7 +2,7 @@
   <img src="assets/qingbi-small.png" alt="轻壁：白色显示器里的一道青色波纹" width="112">
 </p>
 <h1 align="center">轻壁</h1>
-<p align="center"><strong>轻量的 Windows 11 动态壁纸。看得见才播放，闲下来就释放资源。</strong></p>
+<p align="center"><strong>轻量的 Windows 10 / 11 动态壁纸。看得见才播放，闲下来就释放资源。</strong></p>
 <p align="center">
   <a href="https://github.com/benbenbendang/QingBi-Releases/releases/latest"><strong>↓ 下载最新版</strong></a>
   · <a href="#主要功能">主要功能</a>
@@ -12,9 +12,11 @@
 
 轻壁把**本地 MP4**放在桌面图标后面静音循环。没有在线图库、内置浏览器或创意工坊；选一段视频就能用，不改你原来的静态壁纸。
 
-**轻量在哪里？** `v0.9.0` 的主程序约 **124 KiB**，便携压缩包约 **151 KiB**。更重要的是，桌面被盖住、锁屏、熄屏或切到电池时，轻壁会暂停；连续暂停 **30 秒**后关闭解码器和播放窗口，让 Windows 回收相关资源。文件体积不是内存占用：播放时仍要解码，视频分辨率和帧率越高，通常越吃资源。
+**轻量在哪里？** `v0.9.1` 的主程序约 **124 KiB**，便携压缩包约 **152 KiB**。更重要的是，桌面被盖住、锁屏、熄屏或切到电池时，轻壁会暂停；连续暂停 **30 秒**后关闭解码器和播放窗口，让 Windows 回收相关资源。文件体积不是内存占用：播放时仍要解码，视频分辨率和帧率越高，通常越吃资源。
 
 ## 三步用起来
+
+**系统要求：Windows 10 22H2 x64（内部版本 19045）或 Windows 11 x64。** 两个系统用同一个安装包。Win10 测试版用户请退出轻壁，手动安装正式版一次；之后就能使用相同的一键升级渠道。
 
 1. **下载。** 打开[公开下载页](https://github.com/benbenbendang/QingBi-Releases/releases/latest)，在 **Assets（附件）** 里下载名字以 **`-Setup-x64.exe`** 结尾的文件。不需要登录 GitHub。不要下载 **Source code**，那不是安装包。
 2. **安装。** 双击 EXE，按中文安装向导操作。默认只给当前用户安装，不需要管理员权限。装好后可以在开始菜单搜索 **轻壁**。
@@ -63,4 +65,4 @@
 - **[@benbenbendang](https://github.com/benbenbendang)**：发起和维护轻壁，提出需求并试用反馈。
 - **[OpenAI Codex](https://openai.com/codex/)**（AI 协作）：协助实现功能、编写测试、打包发布和完善文档。
 
-<sub>面向 Windows 11 x64 · 当前版本仅主屏 · 本地播放，不上传视频 · 当前安装包未签名</sub>
+<sub>Windows 10 22H2 / Windows 11 x64 · 当前版本仅主屏 · 本地播放，不上传视频 · 当前安装包未签名</sub>
