@@ -1,0 +1,46 @@
+name: Publish public QingBi binaries
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - name: Check signed release artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          cd downloads
+          setup="QingBi-$tag-Setup-x64.exe"
+          portable="QingBi-$tag-Portable-x64.zip"
+          sha256sum -c SHA256SUMS.txt
+          openssl dgst -sha256 -verify ../keys/qingbi-update.pem -signature update.sig update.txt
+          mapfile -t manifest < update.txt
+          [[ "${#manifest[@]}" == 4 ]]
+          [[ "${manifest[0]}" == 'QingBi-Update/1' && "${manifest[1]}" == "${tag#v}" ]]
+          [[ "${manifest[2]}" == "$(sha256sum "$setup" | cut -d' ' -f1)" ]]
+          [[ "${manifest[3]}" == "$(stat -c '%s' "$setup")" ]]
+          test -f "$portable"
+      - name: Upload the verified public release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          gh release create "$tag" \
+            "downloads/QingBi-$tag-Setup-x64.exe" "downloads/QingBi-$tag-Portable-x64.zip" \
+            downloads/SHA256SUMS.txt downloads/update.txt downloads/update.sig \
+            --verify-tag --title "轻壁 $tag" --notes-file downloads/RELEASE.md
